@@ -1,0 +1,33 @@
+@import url("bootstrap.min.css") layer(bootstrap);
+:root{color-scheme:light;--surface:#fff;--copy:#081731;--sub:#475463;--tint:#e7f3f0;--rule:#bbd2ce}
+:root[data-bs-theme=dark]{color-scheme:dark;--paper:#091426;--surface:#13233b;--copy:#f0f6ff;--sub:#c4d6e4;--line:#304965;--rule:#35536a;--tint:#10283a;--teal:#80e4d7;--ice:#193e50}
+body,dialog,.card{color:var(--copy)}
+.card,.form-control,.form-select{background-color:var(--surface);color:var(--copy)}
+.card p,.split p,.prose p{color:var(--sub)}
+#areas,#faq{background:var(--tint)}
+.towns a,details{border-color:var(--rule)}
+dialog .notice,li:before{color:var(--ink)}
+.form-select{appearance:none;background-image:var(--bs-form-select-bg-img);background-repeat:no-repeat;background-position:right .75rem center;background-size:16px 12px;padding-right:34px}
+.form-control:focus,.form-select:focus{background-color:var(--surface);color:var(--copy);box-shadow:0 0 0 3px #00899160}
+.btn{border:0}.sms{border:2px solid #f4fafb}
+.badge{padding:0;font-size:1em}
+.theme-btn{width:43px;height:43px;display:grid;place-items:center;color:white;border:1px solid #8095ad;background:transparent;flex-shrink:0;padding:0}
+.theme-btn:hover{background:#183c57;color:#ffcd41}
+[data-bs-theme=dark] .moon,[data-bs-theme=light] .sun{display:none}
+[data-bs-theme=dark] .sun{color:var(--yellow)}
+[data-bs-theme=light] header,[data-bs-theme=light] nav{background:#fffdf6;color:var(--ink)}
+[data-bs-theme=light] header{border-bottom:1px solid var(--line)}
+[data-bs-theme=light] header .brand span{color:var(--teal)}
+[data-bs-theme=light] header .menu,[data-bs-theme=light] .theme-btn{color:var(--ink)}
+[data-bs-theme=light] nav a:hover{color:#006874}
+[data-bs-theme=light] .theme-btn:hover{background:#e8f5f5}
+[data-bs-theme=light] .hero,[data-bs-theme=light] .inner{background-image:linear-gradient(102deg,#f8faf2 14%,#e6f8f5ed 43%,#9ad9dd73 95%),url(ozarks.svg);color:var(--ink);background-color:#f8faf2}
+[data-bs-theme=light] :is(.hero,.inner) :is(em,.tag,.hours svg){color:#006976}
+[data-bs-theme=light] :is(.hero,.inner) :is(p,.hours){color:#183851}
+[data-bs-theme=light] :is(.hero,.inner) .sms{background:#081731}
+[data-bs-theme=light] :is(.hero,.inner) .sms:hover{background:#19445f}
+@media(max-width:940px){.top{gap:12px}nav{gap:14px}.theme-btn{width:39px;height:39px}}
+@media(max-width:690px){.top{gap:8px}.top .book svg{display:none}.top .book{padding:0 9px}.top .brand{font-size:29px}.theme-btn{width:36px;height:36px}.theme-btn svg{width:19px}.hero{background-size:100% 100%,185% 73%}}
+@media(max-width:380px){.top{width:95%;gap:5px}.top .book{font-size:13px;padding:0 6px}.top .brand{font-size:26px}.theme-btn{width:33px;height:33px}.menu svg{width:22px}}
+.theme-btn{min-height:0}.btn:active{transform:none}.theme-btn svg{width:20px;height:20px}
+.form-select{appearance:auto;background-image:none;padding-right:8px}
