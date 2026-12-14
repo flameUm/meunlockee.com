@@ -9,7 +9,7 @@ const read=p=>fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'')
 const settings=JSON.parse(read('Source/settings.json'))
 function verify(root,c){
  const pages=fs.readdirSync(root).filter(n=>n.endsWith('.html'))
- assert.equal(pages.length,14)
+ assert.equal(pages.length,15)
  let links=0
  for(const file of pages){
  const html=read(root+file)
@@ -37,7 +37,7 @@ function verify(root,c){
  }
  for(const file of fs.readdirSync(root+'assets').filter(n=>/\.(js|css|svg)$/.test(n)))assert.ok(!/tel:\+\d{10,}/.test(read(root+'assets/'+file)))
  assert.equal(read(root+'robots.txt').includes('Disallow: /'),!c.live)
- assert.equal((read(root+'sitemap.xml').match(/<loc>/g)||[]).length,c.live?13:0)
+ assert.equal((read(root+'sitemap.xml').match(/<loc>/g)||[]).length,c.live?14:0)
  assert.ok(read(root+'_headers').includes("frame-ancestors 'none'"))
  console.log(c.live?'Live format':'Offline format',pages.length,'pages',links,'local references checked')
 }
@@ -63,8 +63,11 @@ if(settings.live){
  const map=read('Site/sitemap.xml')
  const urls=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
  const origin=new URL(urls[0]).origin
+ assert.ok(urls.includes(origin+'/lockout-services'))
+ assert.ok(read('Site/index.html').includes('href="/lockout-services"'))
+ for(const bot of ['OAI-SearchBot','ChatGPT-User'])assert.ok(read('Site/robots.txt').includes('User-agent: '+bot+'\nAllow: /'))
  const titles=new Set(), descriptions=new Set()
- assert.equal(new Set(urls).size,13)
+ assert.equal(new Set(urls).size,14)
  assert.ok(read('Site/robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'))
  for(const url of urls){
   const slug=new URL(url).pathname.slice(1)||'index'
@@ -84,8 +87,8 @@ if(settings.live){
   if(slug!=='index')assert.equal(type('BreadcrumbList').itemListElement.at(-1).item,url)
   if(!['index','terms','privacy'].includes(slug))assert.equal(type('Service').url,url)
  }
- assert.equal(titles.size,13)
- assert.equal(descriptions.size,13)
+ assert.equal(titles.size,14)
+ assert.equal(descriptions.size,14)
  assert.ok(read('Site/404.html').includes('noindex'))
- console.log('13 unique search listings, canonical URLs, social URLs and structured data checked')
+ console.log('14 unique search listings, canonical URLs, social URLs and structured data checked')
 }

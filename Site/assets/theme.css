@@ -31,3 +31,5 @@ dialog .notice,li:before{color:var(--ink)}
 @media(max-width:380px){.top{width:95%;gap:5px}.top .book{font-size:13px;padding:0 6px}.top .brand{font-size:26px}.theme-btn{width:33px;height:33px}.menu svg{width:22px}}
 .theme-btn{min-height:0}.btn:active{transform:none}.theme-btn svg{width:20px;height:20px}
 .form-select{appearance:auto;background-image:none;padding-right:8px}
+
+.lockout-link,.lockout-phone,.prose p a{color:var(--copy);font-weight:700;text-decoration:underline;text-underline-offset:4px}.lockout-link{display:inline-flex;align-items:center;gap:10px;margin-top:26px}.lockout-link svg{width:19px;height:19px;flex-shrink:0}.lockout-phone{white-space:nowrap}
