@@ -1,5 +1,7 @@
 import {local} from './local.mjs'
 
+export const tiktokUrl = 'https://www.tiktok.com/@meunlockee'
+
 export const serviceMeta = {
  Automotive:['Car Lockouts & Key Replacement in Northwest Arkansas','Locked out or missing your last car key? Call MEunlockee for mobile automotive locksmith service from Bentonville. We check vehicle compatibility first.'],
  Residential:['Home Lockouts & Rekeying in Northwest Arkansas','Get help with a home lockout, rekeying, a sticking lock or a new deadbolt. MEunlockee travels from Bentonville to homes across Northwest Arkansas.'],
@@ -11,7 +13,7 @@ export function graph({name,title,desc,url,base,c,towns,services,slug}){
  const city=towns.find(([town])=>slug(town)===name)?.[0]
  const service=name==='lockout-services'?'Lockout':services.find(([label])=>slug(label)===name)?.[0]
  const areas=towns.map(([town])=>({'@type':'City',name:town+', Arkansas'}))
- const company={...business,'@type':'Locksmith',name:'MEunlockee',url:base+'/',description:'Mobile locksmith based in Bentonville, Arkansas, serving Northwest Arkansas. Visits by availability.',contactPoint:{'@type':'ContactPoint',contactType:'service requests',telephone:c.phone,hoursAvailable:{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],opens:'00:00',closes:'23:59'}},telephone:c.phone,email:c.email,logo:base+'/assets/logo.png',image:base+'/assets/logo.png',areaServed:areas,sameAs:['https://www.tiktok.com/@meunlockee']}
+ const company={...business,'@type':'Locksmith',name:'MEunlockee',url:base+'/',description:'Mobile locksmith based in Bentonville, Arkansas, serving Northwest Arkansas. Visits by availability.',contactPoint:{'@type':'ContactPoint',contactType:'service requests',telephone:c.phone,hoursAvailable:{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],opens:'00:00',closes:'23:59'}},telephone:c.phone,email:c.email,logo:base+'/assets/logo.png',image:base+'/assets/logo.png',areaServed:areas,sameAs:[tiktokUrl]}
  const web={...site,'@type':'WebSite',url:base+'/',name:'MEunlockee',publisher:business}
  const page={'@type':'WebPage','@id':url+'#page',url,name:title+' | MEunlockee',description:desc,isPartOf:site,about:business,inLanguage:'en-US'}
  const nodes=[company,web,page]

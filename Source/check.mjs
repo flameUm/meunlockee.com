@@ -13,6 +13,9 @@ function verify(root,c){
  let links=0
  for(const file of pages){
  const html=read(root+file)
+ const header=html.split('</header>')[0]
+ assert.equal(header.split('href="https://www.tiktok.com/@meunlockee"').length-1,c.live?1:0,file)
+ if(c.live)assert.ok(header.indexOf('See my work on TikTok')>0 && header.indexOf('See my work on TikTok')<header.indexOf('<nav'),file)
  assert.equal((html.match(/<h1>/g)||[]).length,1,file)
  for(const [,number] of html.matchAll(/(?:tel:|sms:)(\+\d+)/g))assert.equal(number,c.phone,file)
  assert.ok(html.includes('name="description"'))
@@ -21,6 +24,7 @@ function verify(root,c){
  for(const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
  if(/^(https:|tel:|sms:|mailto:)/.test(href)){assert.ok(c.live);continue}
  let [target,section]=href.split('#')
+ target=target.split('?')[0]
  if(target.startsWith('/'))target=(target.slice(1)||'index')+'.html'
  assert.ok(fs.existsSync(root+(target||file)),href)
  if(section&&section!=='request')assert.ok(read(root+(target||file)).includes('id="'+section+'"'),href)
