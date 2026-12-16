@@ -15,7 +15,8 @@ function verify(root,c){
  const html=read(root+file)
  const header=html.split('</header>')[0]
  assert.equal(header.split('href="https://www.tiktok.com/@meunlockee"').length-1,c.live?1:0,file)
- if(c.live)assert.ok(header.indexOf('See my work on TikTok')>0 && header.indexOf('See my work on TikTok')<header.indexOf('<nav'),file)
+ assert.equal(header.split('href="https://www.youtube.com/@meunlockee"').length-1,c.live?1:0,file)
+ if(c.live)for(const label of ['TikTok','YouTube'])assert.ok(header.indexOf(label)>0 && header.indexOf(label)<header.indexOf('<nav'),file)
  assert.equal((html.match(/<h1>/g)||[]).length,1,file)
  for(const [,number] of html.matchAll(/(?:tel:|sms:)(\+\d+)/g))assert.equal(number,c.phone,file)
  assert.ok(html.includes('name="description"'))
@@ -87,6 +88,7 @@ if(settings.live){
   const graph=JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
   const type=name=>graph.find(row=>row['@type']===name)
   assert.equal(type('WebPage').url,url)
+  assert.ok(type('Locksmith').sameAs.includes('https://www.youtube.com/@meunlockee'))
   assert.equal(type('Locksmith').telephone,settings.phone)
   if(slug!=='index')assert.equal(type('BreadcrumbList').itemListElement.at(-1).item,url)
   if(!['index','terms','privacy'].includes(slug))assert.equal(type('Service').url,url)
